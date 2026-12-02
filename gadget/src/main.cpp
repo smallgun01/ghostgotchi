@@ -1,6 +1,7 @@
 #include <Arduino.h>
 #include <M5Unified.h>
 
+#include "face.h"
 #include "pet_service.h"
 
 static const char* TAG = "ghostgotchi";
@@ -15,6 +16,7 @@ void setup() {
     M5.Lcd.println("Ghostgotchi");
     Serial.println("[ghostgotchi] booting...");
     ghost.begin();
+    faceBegin();
 }
 
 void loop() {
@@ -27,11 +29,14 @@ void loop() {
 
     ghost.update();
 
-    // F5 will draw faces from this edge; for now just log it.
+    // The face changes only on a confirmed Mood change (first call draws the
+    // boot face); the Longing bar throttles itself to 1 Hz.
     pet::Mood mood;
     if (ghost.moodChanged(mood)) {
         Serial.printf("[pet] mood -> %s (longing %.1f)\n", pet::moodName(mood), ghost.longing());
+        face::drawFace(mood);
     }
+    face::drawLonging(ghost.longing());
 
     if (millis() - lastLogMs >= 10000) {
         lastLogMs = millis();
