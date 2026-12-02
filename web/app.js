@@ -4,9 +4,13 @@ const statusElement = document.getElementById("status");
 const errorElement = document.getElementById("error");
 const languageElement = document.getElementById("language");
 const pttButton = document.getElementById("ptt");
+const petElement = document.getElementById("pet");
 
 const OUTPUT_SAMPLE_RATE = 24000;
 const MAX_RECONNECT_DELAY_MS = 5000;
+
+const petStore = new window.GhostPet.PetStore();
+window.ghostPet = petStore;
 
 let socket = null;
 let socketReady = false;
@@ -24,6 +28,7 @@ let starting = false;
 let pttStreaming = false;
 
 let playbackTime = 0;
+let playbackGeneration = 0;
 const activeSources = new Set();
 
 function setStatus(text) {
@@ -38,6 +43,33 @@ function showError(text) {
 function clearError() {
   errorElement.hidden = true;
   errorElement.textContent = "";
+}
+
+function renderPet() {
+  if (!petElement) {
+    return;
+  }
+  petElement.textContent = `Longing ${Math.round(petStore.longing())} · ${petStore.mood()}`;
+}
+
+async function loadPet() {
+  await petStore.load();
+  renderPet();
+}
+
+function notePetActivity() {
+  // Never let a late audio/turn_complete frame start a new conversation.
+  if (petStore.inConversation()) {
+    petStore.conversationActivity();
+  }
+}
+
+function finishConversation() {
+  void petStore.endConversation().then((counted) => {
+    if (counted) {
+      renderPet();
+    }
+  });
 }
 
 function wantsToTalk() {
@@ -114,8 +146,10 @@ async function handleSocketMessage(data) {
   }
 
   if (data instanceof Blob) {
+    notePetActivity();
     playPcm24k(await data.arrayBuffer());
   } else {
+    notePetActivity();
     playPcm24k(data);
   }
 }
@@ -130,12 +164,18 @@ function handleControl(message) {
     reconnectDelay = 500;
     clearError();
     setStatus("idle");
+    // Reconcile to the relay copy after every (re)connect.
+    void loadPet();
     return;
   }
 
   if (message.type === "turn_complete") {
+    notePetActivity();
     resetPtt();
     setStatus("idle");
+    if (activeSources.size === 0) {
+      finishConversation();
+    }
     return;
   }
 
@@ -252,6 +292,8 @@ function waitForReady(timeoutMs = 6000) {
 }
 
 function stopPlayback() {
+  // Invalidate pending source "ended" callbacks before clearing the set.
+  playbackGeneration += 1;
   for (const source of activeSources) {
     try {
       source.stop();
@@ -261,6 +303,7 @@ function stopPlayback() {
   }
   activeSources.clear();
   playbackTime = 0;
+  finishConversation();
 }
 
 function playPcm24k(arrayBuffer) {
@@ -286,11 +329,15 @@ function playPcm24k(arrayBuffer) {
   }
 
   const startAt = Math.max(audioContext.currentTime, playbackTime);
+  const generation = playbackGeneration;
   const source = audioContext.createBufferSource();
   source.buffer = audioBuffer;
   source.connect(audioContext.destination);
   source.addEventListener("ended", () => {
     activeSources.delete(source);
+    if (generation === playbackGeneration && activeSources.size === 0) {
+      finishConversation();
+    }
   });
   activeSources.add(source);
   source.start(startAt);
@@ -319,6 +366,7 @@ async function beginTalk() {
       throw new Error("relay is not connected");
     }
     pttStreaming = true;
+    petStore.startConversation();
     setPttUi(true);
     setStatus("listening…");
   } catch {
@@ -406,6 +454,15 @@ window.addEventListener("blur", () => {
 
 languageElement.addEventListener("change", () => {
   sendJson({ type: "hello", lang: languageElement.value });
+});
+
+petStore.onChange(renderPet);
+void loadPet();
+// Longing rises with wall-clock time; refresh the text every second. The face
+// callback (W3) still fires only on a real mood change.
+window.setInterval(renderPet, 1000);
+window.addEventListener("online", () => {
+  void loadPet();
 });
 
 connect();

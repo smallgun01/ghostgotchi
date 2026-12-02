@@ -36,6 +36,7 @@ def register_web_static(app: web.Application) -> None:
     app.router.add_get("/", file_handler("index.html"))
     app.router.add_get("/index.html", file_handler("index.html"))
     app.router.add_get("/app.js", file_handler("app.js"))
+    app.router.add_get("/pet.js", file_handler("pet.js"))
     app.router.add_get("/worklet.js", file_handler("worklet.js"))
     app.router.add_get("/style.css", file_handler("style.css"))
 
@@ -50,6 +51,8 @@ async def main() -> None:
     state_port = int(os.environ.get("STATE_PORT", "8766"))
 
     # --- aiohttp HTTP state API + browser web twin ---
+    # make_state_app mounts /state and the browser's unauthenticated
+    # /web/state on this same 8766 app, sharing one GhostStateStore.
     state_app = make_state_app(ghost_secret=ghost_secret)
     register_web_static(state_app)
     register_web_routes(state_app)
@@ -57,7 +60,9 @@ async def main() -> None:
     await runner.setup()
     site = web.TCPSite(runner, host, state_port)
     await site.start()
-    LOG.info("Ghost state API listening on http://%s:%d/state", host, state_port)
+    LOG.info(
+        "Ghost state API listening on http://%s:%d/state and /web/state", host, state_port
+    )
 
     # --- websockets relay ---
     ws_handler = make_handler(ghost_secret=ghost_secret)

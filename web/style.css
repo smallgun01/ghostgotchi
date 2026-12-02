@@ -54,6 +54,13 @@ h1 {
   color: #c9c4ec;
 }
 
+.pet {
+  min-height: 1.5em;
+  margin: 0.25rem 0 0.75rem;
+  color: #aaa0ff;
+  font-variant-numeric: tabular-nums;
+}
+
 .error {
   min-height: 1.5em;
   margin: 0.5rem 0;
