@@ -104,6 +104,30 @@
         "chatSessionId": "sess_300afbd4-5306-4fdb-92bb-d235d479714c",
         "timestamp": 1796198332034
       }
+    ],
+    "**W2 — Shared pet logic in web.** Same Longing/Mood machine,": [
+      {
+        "executionId": "81df87c6-9cee-4c9f-93c8-70e1017b96d6",
+        "chatSessionId": "sess_300afbd4-5306-4fdb-92bb-d235d479714c",
+        "timestamp": 1796199508085
+      },
+      {
+        "executionId": "81df87c6-9cee-4c9f-93c8-70e1017b96d6",
+        "chatSessionId": "sess_300afbd4-5306-4fdb-92bb-d235d479714c",
+        "timestamp": 1796200539287
+      }
+    ],
+    "**W3 — Haunted Tamagotchi UI.** Spooky-cute shell: egg-shaped": [
+      {
+        "executionId": "81df87c6-9cee-4c9f-93c8-70e1017b96d6",
+        "chatSessionId": "sess_300afbd4-5306-4fdb-92bb-d235d479714c",
+        "timestamp": 1796200557933
+      },
+      {
+        "executionId": "81df87c6-9cee-4c9f-93c8-70e1017b96d6",
+        "chatSessionId": "sess_300afbd4-5306-4fdb-92bb-d235d479714c",
+        "timestamp": 1796200911719
+      }
     ]
   }
 }

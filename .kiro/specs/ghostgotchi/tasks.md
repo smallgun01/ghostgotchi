@@ -40,11 +40,11 @@ Submission deadline: 2026-12-05 06:00 (Taipei time).
   limit. No separate cloud deployment — lives in the same relay
   process as F2/W1.
   Size S (~1–2 h). _Requirements: 2.1, 2.4_
-- [ ] **W2 — Shared pet logic in web.** Same Longing/Mood machine,
+- [x] **W2 — Shared pet logic in web.** Same Longing/Mood machine,
   reads/writes the shared relay state (B1); localStorage is only a
   cache. Same persona prompt.
   Size S (~1–2 h). _Requirements: 2.1, 2.2, 2.3, 4.1_
-- [ ] **W3 — Haunted Tamagotchi UI.** Spooky-cute shell: egg-shaped
+- [x] **W3 — Haunted Tamagotchi UI.** Spooky-cute shell: egg-shaped
   frame, dark room, floating ghost; mood face + Longing meter.
   Size S–M (~2 h). _Requirements: 3.1, 3.2, 4.1_
 - [ ] **S1 — Devpost texts.** English description, "How I used Kiro"
