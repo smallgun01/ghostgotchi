@@ -26,7 +26,7 @@ Submission deadline: 2026-12-05 06:00 (Taipei time).
   (B1 merged into relay); NVS is the offline cache, not the source
   of truth.
   Size S–M (~2 h). _Requirements: 2.1, 2.2, 2.3, 2.4_
-- [ ] **F5 — Faces.** Three mood faces + Longing indicator on the
+- [x] **F5 — Faces.** Three mood faces + Longing indicator on the
   gadget screen. Pixel art in code, no assets; face changes only on
   confirmed Mood change.
   Size S (~1–2 h). _Requirements: 3.1, 3.2, 3.3_
