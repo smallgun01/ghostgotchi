@@ -92,6 +92,18 @@
         "chatSessionId": "sess_300afbd4-5306-4fdb-92bb-d235d479714c",
         "timestamp": 1796196651439
       }
+    ],
+    "**W1 — Web twin shell.** Browser connects to the relay via": [
+      {
+        "executionId": "fc771caf-d162-40df-b355-3e5a5d35e5ad",
+        "chatSessionId": "sess_300afbd4-5306-4fdb-92bb-d235d479714c",
+        "timestamp": 1796197251463
+      },
+      {
+        "executionId": "fc771caf-d162-40df-b355-3e5a5d35e5ad",
+        "chatSessionId": "sess_300afbd4-5306-4fdb-92bb-d235d479714c",
+        "timestamp": 1796198332034
+      }
     ]
   }
 }

@@ -30,7 +30,7 @@ Submission deadline: 2026-12-05 06:00 (Taipei time).
   gadget screen. Pixel art in code, no assets; face changes only on
   confirmed Mood change.
   Size S (~1–2 h). _Requirements: 3.1, 3.2, 3.3_
-- [ ] **W1 — Web twin shell.** Browser connects to the relay via
+- [x] **W1 — Web twin shell.** Browser connects to the relay via
   WebSocket (same service as the gadget); mic capture, push-to-talk
   in the browser. Gemini key lives only on the relay — no
   ephemeral-token layer. Per-IP/session rate limit on the relay.
