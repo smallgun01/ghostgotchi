@@ -1,0 +1,27 @@
+// Shared test vectors for the pet formula. Read by BOTH gadget/test/test_pet/test_pet.cpp
+// (via macros) and relay/tests/test_pet_parity.py (via regex), so the C++ and the
+// Python reference cannot drift apart. Keep one entry per line.
+//
+// PET_EFF(stored, lastFedAt, now, expectedEffectiveLonging)
+// PET_FEED(stored, lastFedAt, startEpoch, endEpoch, counted(1/0), expectedStored, expectedLastFedAt)
+//   when counted == 0 the state must come back unchanged.
+
+PET_EFF(50.0, 1790000000, 1790000000, 50.0)
+PET_EFF(50.0, 1790000000, 1790003600, 54.2)
+PET_EFF(0.0, 1790000000, 1790043200, 50.4)
+PET_EFF(0.0, 1790000000, 1790086400, 100.0)
+PET_EFF(100.0, 1790000000, 1790003600, 100.0)
+PET_EFF(-5.0, 1790000000, 1790000000, 0.0)
+PET_EFF(140.0, 1790000000, 1790000000, 100.0)
+PET_EFF(40.0, 1790000100, 1790000000, 40.0)
+PET_EFF(50.0, 0, 1790000000, 50.0)
+PET_EFF(50.0, 1790000000, 1000, 50.0)
+
+PET_FEED(80.0, 1790000000, 1790003600, 1790003660, 1, 64.27, 1790003660)
+PET_FEED(80.0, 1790000000, 1790003600, 1790003609, 0, 80.0, 1790000000)
+PET_FEED(80.0, 1790003600, 1790003600, 1790003610, 1, 76.6783333333, 1790003610)
+PET_FEED(10.0, 1790000000, 1790000000, 1790000300, 1, 0.0, 1790000300)
+PET_FEED(50.0, 1790009999, 1790000000, 1790000100, 0, 50.0, 1790009999)
+PET_FEED(50.0, 0, 100, 200, 0, 50.0, 0)
+PET_FEED(50.0, 0, 1790000000, 1790000060, 1, 30.0, 1790000060)
+PET_FEED(50.0, 0, 1790000060, 1790000000, 0, 50.0, 0)
