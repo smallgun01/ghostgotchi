@@ -96,9 +96,10 @@ so I can evaluate the entry.
 1. THE Ghostgotchi_System SHALL provide a deployed web app (not
    localhost) that offers the same persona and the same
    Longing/Mood machine as the gadget.
-2. THE Ghostgotchi_System SHALL mint ephemeral Gemini tokens via a
-   tiny server-side relay; the Gemini API key SHALL NOT appear in
-   any client-side code or bundle.
+2. THE Ghostgotchi_System SHALL hold the Gemini Live session and
+   the Gemini API key on the relay; the browser SHALL connect to
+   the relay via WebSocket and the API key SHALL NOT appear in any
+   client-side code or bundle.
 3. THE Ghostgotchi_System SHALL rate-limit the relay so one visitor
    cannot drain the owner's API quota.
 4. IF the firmware is not ready, THE Ghostgotchi_System SHALL still
