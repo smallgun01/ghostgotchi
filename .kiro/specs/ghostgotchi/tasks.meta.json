@@ -28,6 +28,11 @@
         "executionId": "b2a9dda3-36ce-4854-9126-0c2699b8c4b9",
         "chatSessionId": "sess_300afbd4-5306-4fdb-92bb-d235d479714c",
         "timestamp": 1795598807348
+      },
+      {
+        "executionId": "9600a788-4c8e-49fa-a103-25adc96cbedb",
+        "chatSessionId": "sess_300afbd4-5306-4fdb-92bb-d235d479714c",
+        "timestamp": 1795693933131
       }
     ],
     "**F3 — Ghost persona prompt.** System prompt per design §2 /": [
@@ -40,6 +45,18 @@
         "executionId": "b2a9dda3-36ce-4854-9126-0c2699b8c4b9",
         "chatSessionId": "sess_300afbd4-5306-4fdb-92bb-d235d479714c",
         "timestamp": 1795653528016
+      }
+    ],
+    "**B1 — Ghost state store (in relay).** Add get/set Longing +": [
+      {
+        "executionId": "5f89b828-ec09-4053-99df-a9dc5fdb93ac",
+        "chatSessionId": "sess_300afbd4-5306-4fdb-92bb-d235d479714c",
+        "timestamp": 1796186865229
+      },
+      {
+        "executionId": "310d6ea4-598a-4aeb-aa4b-164155d94aee",
+        "chatSessionId": "sess_300afbd4-5306-4fdb-92bb-d235d479714c",
+        "timestamp": 1796187481840
       }
     ]
   }

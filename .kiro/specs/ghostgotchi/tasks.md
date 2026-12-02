@@ -14,7 +14,7 @@ Schedule (deadline Sat 2026-12-05 06:00 Taipei; submit 12-03):
   MIT licence, `/.kiro/` from this pack at the root (NOT in
   .gitignore), gadget project skeleton builds. Kiro warm-up.
   Size S (~1 h). _Requirements: 5.1, 5.2, 5.3_
-- [-] **F2 — Port the Gemini Live transport.** Adapt Grok-Amusant's
+- [x] **F2 — Port the Gemini Live transport.** Adapt Grok-Amusant's
   `fast_voice/gemini.py` into the Ghostgotchi relay; gadget speaks
   the Kai device protocol (ptt_start / Opus / ptt_end) unchanged;
   relay holds the Gemini session and API key. Push-to-talk round
