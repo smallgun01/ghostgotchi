@@ -37,6 +37,7 @@ def register_web_static(app: web.Application) -> None:
     app.router.add_get("/index.html", file_handler("index.html"))
     app.router.add_get("/app.js", file_handler("app.js"))
     app.router.add_get("/pet.js", file_handler("pet.js"))
+    app.router.add_get("/ui.js", file_handler("ui.js"))
     app.router.add_get("/worklet.js", file_handler("worklet.js"))
     app.router.add_get("/style.css", file_handler("style.css"))
 
