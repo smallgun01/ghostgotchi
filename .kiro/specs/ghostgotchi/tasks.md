@@ -20,7 +20,7 @@ Submission deadline: 2026-12-05 06:00 (Taipei time).
   steering/product.md: FR/ES only, in-character, gentle recasting.
   Tune until it feels like a pet, not a tutor.
   Size S (~1 h incl. tuning). _Requirements: 1.2, 1.3_
-- [ ] **F4 — Pet state machine.** Longing rises over time, drops on
+- [x] **F4 — Pet state machine.** Longing rises over time, drops on
   conversation; mood thresholds; 10-second minimum for a feeding;
   invariants from design §3. Syncs with the relay state store
   (B1 merged into relay); NVS is the offline cache, not the source
@@ -35,7 +35,7 @@ Submission deadline: 2026-12-05 06:00 (Taipei time).
   in the browser. Gemini key lives only on the relay — no
   ephemeral-token layer. Per-IP/session rate limit on the relay.
   Size M (~3 h). _Requirements: 4.1, 4.2, 4.3_
-- [ ] **B1 — Ghost state store (in relay).** Add get/set Longing +
+- [x] **B1 — Ghost state store (in relay).** Add get/set Longing +
   lastFedAt endpoints to the relay service; per-ghost secret; rate
   limit. No separate cloud deployment — lives in the same relay
   process as F2/W1.
