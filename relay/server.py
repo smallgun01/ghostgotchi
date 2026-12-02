@@ -9,15 +9,35 @@ from __future__ import annotations
 import asyncio
 import logging
 import os
+from pathlib import Path
 
 from aiohttp import web
 from websockets.asyncio.server import serve
 
 from relay.ghost_state import make_state_app
 from relay.session import make_handler
+from relay.web import register_web_routes
 
 logging.basicConfig(level=logging.INFO)
 LOG = logging.getLogger("ghostgotchi.relay")
+
+WEB_ROOT = Path(__file__).resolve().parent.parent / "web"
+
+
+def register_web_static(app: web.Application) -> None:
+    """Serve the web twin's static assets from the repository web/ folder."""
+
+    def file_handler(filename: str):
+        async def serve_file(request: web.Request) -> web.FileResponse:
+            return web.FileResponse(WEB_ROOT / filename)
+
+        return serve_file
+
+    app.router.add_get("/", file_handler("index.html"))
+    app.router.add_get("/index.html", file_handler("index.html"))
+    app.router.add_get("/app.js", file_handler("app.js"))
+    app.router.add_get("/worklet.js", file_handler("worklet.js"))
+    app.router.add_get("/style.css", file_handler("style.css"))
 
 
 async def main() -> None:
@@ -29,8 +49,10 @@ async def main() -> None:
     ws_port = int(os.environ.get("RELAY_PORT", "8765"))
     state_port = int(os.environ.get("STATE_PORT", "8766"))
 
-    # --- aiohttp HTTP state API ---
+    # --- aiohttp HTTP state API + browser web twin ---
     state_app = make_state_app(ghost_secret=ghost_secret)
+    register_web_static(state_app)
+    register_web_routes(state_app)
     runner = web.AppRunner(state_app)
     await runner.setup()
     site = web.TCPSite(runner, host, state_port)

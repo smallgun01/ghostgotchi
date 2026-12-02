@@ -19,21 +19,14 @@ import contextlib
 import hmac
 import json
 import logging
-import os
 from typing import Any
 
-from relay.fast_voice import AudioFrame, GeminiLiveProvider, ProviderError, TurnCompleteEvent
+from relay.fast_voice import AudioFrame, ProviderError, TurnCompleteEvent
 from relay.device_opus import DeviceOpusCodec, DeviceProtocolError
 from relay.prompt import build_system_prompt
+from relay.provider import default_provider_factory, get_required_env
 
 LOG = logging.getLogger("ghostgotchi.relay.session")
-
-
-def _get_required_env(name: str) -> str:
-    val = os.environ.get(name, "")
-    if not val:
-        raise RuntimeError(f"{name} environment variable must be set")
-    return val
 
 
 def make_handler(
@@ -46,34 +39,8 @@ def make_handler(
     ghost_secret defaults to os.environ["GHOST_SECRET"].
     provider_factory(system_prompt) -> GeminiLiveProvider; defaults to real Gemini.
     """
-    secret = ghost_secret or _get_required_env("GHOST_SECRET")
-
-    def _default_provider_factory(system_prompt: str) -> GeminiLiveProvider:
-        try:
-            import google.genai as genai
-            from google.genai import types as genai_types
-        except ImportError:
-            raise RuntimeError("google-genai is required; pip install google-genai")
-        api_key = _get_required_env("GEMINI_API_KEY")
-        model = os.environ.get("GEMINI_MODEL", "gemini-2.0-flash-live-001")
-        client = genai.Client(api_key=api_key)
-        config = genai_types.LiveConnectConfig(
-            response_modalities=["AUDIO"],
-            system_instruction=system_prompt,
-            speech_config=genai_types.SpeechConfig(
-                voice_config=genai_types.VoiceConfig(
-                    prebuilt_voice_config=genai_types.PrebuiltVoiceConfig(voice_name="Charon")
-                )
-            ),
-        )
-        return GeminiLiveProvider(
-            client=client,
-            model=model,
-            config=config,
-            sdk_types=genai_types,
-        )
-
-    pf = provider_factory or _default_provider_factory
+    secret = ghost_secret or get_required_env("GHOST_SECRET")
+    pf = provider_factory or default_provider_factory
 
     async def handler(websocket: Any) -> None:
         # Path check

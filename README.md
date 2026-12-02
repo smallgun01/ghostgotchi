@@ -18,6 +18,44 @@ pio run -e sticks3 -t upload # flash (hold side button ~2 s first)
 pio device monitor           # serial monitor
 ```
 
+## Web twin (W1)
+
+The browser twin is served by the same relay process as the gadget. It uses
+plain WebSocket PCM audio (16 kHz mono PCM16LE up, 24 kHz mono PCM16LE down)
+and push-to-talk; no Opus, wasm, CDN assets, or ephemeral-token layer.
+
+Run the relay, then open `http://localhost:8766/`:
+
+```sh
+GHOST_SECRET=... GEMINI_API_KEY=... python -m relay.server
+```
+
+PowerShell:
+
+```powershell
+$env:GHOST_SECRET="..."; $env:GEMINI_API_KEY="..."; python -m relay.server
+```
+
+The gadget WebSocket stays on port `8765`; the state API and web twin share
+port `8766`.
+
+`GEMINI_API_KEY` is read only by the relay and is never sent to the browser.
+The browser endpoint does not use `GHOST_SECRET`; it is protected by per-IP
+rate limits instead:
+
+| Environment variable | Default | Meaning |
+| --- | ---: | --- |
+| `WEB_MAX_CONCURRENT_PER_IP` | 1 | Simultaneous browser WebSockets per IP |
+| `WEB_MAX_SESSIONS_PER_IP` | 20 | PTT sessions per IP per rate window |
+| `WEB_RATE_WINDOW_SECONDS` | 3600 | Session rate-limit window |
+| `WEB_MAX_CONCURRENT_GLOBAL` | 4 | Simultaneous browser WebSockets, all IPs |
+| `WEB_MAX_SESSION_SECONDS` | 120 | Maximum lifetime of one browser WebSocket |
+
+Browsers require a secure context for microphone capture. `localhost` is
+allowed for development; production must sit behind an HTTPS reverse proxy.
+The client derives `wss://` from an `https:` page automatically, so no
+client-side URL configuration is needed.
+
 ## Project layout
 
 ```
