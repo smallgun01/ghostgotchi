@@ -3,12 +3,7 @@
 Sizes are the user's hands-on hours with Kiro doing the typing.
 Phasing: v1 = the ghost talks (F1–F3 + W1). v2 = it longs for you
 (F4–F5 + B1 + W2–W3). Submission: S1–S2. S3 is optional.
-Schedule (deadline Sat 2026-12-05 06:00 Taipei; submit 12-03):
-11/24 F1 · 11/25 evening mostly blocked (16:00 school pickup +
-18:00 W800 maintenance — moved up from Fri) · 11/26–27 F2+F3
-(ghost talks by Fri night) · 11/28 OFF (anniversary lunch) ·
-11/29 F5+W1 · 11/30 W1+B1 · 12/01 W2+W3 · 12/02 buffer ·
-12/03 S1+S2, submit · 12/04 buffer / optional S3.
+Submission deadline: 2026-12-05 06:00 (Taipei time).
 
 - [x] **F1 — New repo + Kiro setup.** Fresh public GitHub repo,
   MIT licence, `/.kiro/` from this pack at the root (NOT in
