@@ -47,7 +47,7 @@ Submission deadline: 2026-12-05 06:00 (Taipei time).
 - [x] **W3 — Haunted Tamagotchi UI.** Spooky-cute shell: egg-shaped
   frame, dark room, floating ghost; mood face + Longing meter.
   Size S–M (~2 h). _Requirements: 3.1, 3.2, 4.1_
-- [-] **S1 — Devpost texts.** English description, "How I used Kiro"
+- [x] **S1 — Devpost texts.** English description, "How I used Kiro"
   write-up (concrete examples: specs, steering, hooks, custom
   agents), Grok-Amusant reuse disclosure. Fluffy drafts, user
   approves. MCP is optional per the official rules.
