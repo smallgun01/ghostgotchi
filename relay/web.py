@@ -152,12 +152,16 @@ class _WebSession:
         ip: str,
         runtime: _WebRuntime,
         provider_factory: Callable[[str], Any],
+        state_store: Any | None = None,
     ):
         self.ws = ws
         self.ip = ip
         self.runtime = runtime
         self.config = runtime.config
         self.provider_factory = provider_factory
+        # Shared ghost state (B1/W2). Used to pick the persona mood at PTT
+        # start so a crying ghost sounds crying, not content.
+        self.state_store = state_store
 
         self.lang = "fr"
         self.provider: Any | None = None
@@ -249,7 +253,16 @@ class _WebSession:
         self.turn_done.clear()
         provider: Any | None = None
         try:
-            system_prompt = build_system_prompt(mood="content", language=self.lang)
+            mood = "content"
+            if self.state_store is not None:
+                try:
+                    state = await self.state_store.get_state()
+                    candidate = state.get("mood")
+                    if candidate in ("content", "okay", "crying"):
+                        mood = candidate
+                except Exception as exc:
+                    LOG.warning("web state lookup failed type=%s", type(exc).__name__)
+            system_prompt = build_system_prompt(mood=mood, language=self.lang)
             provider = self.provider_factory(system_prompt)
             self.provider = provider
 
@@ -377,6 +390,7 @@ async def _handle_web_ws(
     *,
     runtime: _WebRuntime,
     provider_factory: Callable[[str], Any],
+    state_store: Any | None = None,
 ) -> web.WebSocketResponse:
     ip = _request_ip(request)
     admitted = await runtime.acquire_connection(ip)
@@ -406,6 +420,7 @@ async def _handle_web_ws(
             ip=ip,
             runtime=runtime,
             provider_factory=provider_factory,
+            state_store=state_store,
         )
         await session.run()
     finally:
@@ -418,12 +433,22 @@ def register_web_routes(
     *,
     provider_factory: Callable[[str], Any] | None = None,
     config: WebConfig | None = None,
+    state_store: Any | None = None,
 ) -> None:
-    """Register the browser WebSocket route on an existing aiohttp app."""
+    """Register the browser WebSocket route on an existing aiohttp app.
+
+    ``state_store`` is the shared GhostStateStore; when provided, each PTT
+    turn opens Gemini with the ghost's current derived mood.
+    """
     runtime = _WebRuntime(config or WebConfig.from_env())
     factory = provider_factory or default_provider_factory
 
     async def web_ws(request: web.Request) -> web.WebSocketResponse:
-        return await _handle_web_ws(request, runtime=runtime, provider_factory=factory)
+        return await _handle_web_ws(
+            request,
+            runtime=runtime,
+            provider_factory=factory,
+            state_store=state_store,
+        )
 
     app.router.add_get("/web/ws", web_ws)

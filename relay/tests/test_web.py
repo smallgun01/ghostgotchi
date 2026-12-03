@@ -94,12 +94,19 @@ class TestWebTwin(unittest.IsolatedAsyncioTestCase):
         for client in self.clients:
             await client.close()
 
-    async def make_client(self, *, config: WebConfig | None = None, provider_factory=None):
+    async def make_client(
+        self,
+        *,
+        config: WebConfig | None = None,
+        provider_factory=None,
+        state_store=None,
+    ):
         app = web.Application()
         register_web_routes(
             app,
             provider_factory=provider_factory or (lambda prompt: FakeProvider(prompt)),
             config=config or _default_config(),
+            state_store=state_store,
         )
         client = TestClient(TestServer(app))
         await client.start_server()
@@ -155,6 +162,37 @@ class TestWebTwin(unittest.IsolatedAsyncioTestCase):
         self.assertEqual([frame.data for frame in provider.frames], [uplink])
         self.assertTrue(all(frame.sample_rate_hz == 16_000 for frame in provider.frames))
         self.assertIn("¡Estás aquí! Soñé contigo todo el día.", provider.system_prompt)
+        await ws.close()
+
+    async def test_ptt_prompt_uses_current_store_mood(self):
+        from relay.ghost_state import GhostStateStore
+
+        store = GhostStateStore()
+        await store.set_state(85.0, "2026-12-03T00:00:00Z")  # crying
+        client = await self.make_client(state_store=store)
+        ws = await client.ws_connect("/web/ws")
+        self.assertEqual(await self.recv_json(ws), {"type": "ready"})
+        await ws.send_json({"type": "hello", "lang": "fr"})
+        await ws.send_json({"type": "ptt_start"})
+        await ws.send_json({"type": "ptt_end"})
+        await self.collect_turn(ws)
+        provider = FakeProvider.instances[-1]
+        self.assertIn(
+            "Tu m'as abandonn\u00e9\u2026 j'ai pleur\u00e9 toute la nuit !",
+            provider.system_prompt,
+        )
+        await ws.close()
+
+        # A fresh store defaults to Longing 50 -> Okay.
+        okay_client = await self.make_client(state_store=GhostStateStore())
+        ws = await okay_client.ws_connect("/web/ws")
+        self.assertEqual(await self.recv_json(ws), {"type": "ready"})
+        await ws.send_json({"type": "hello", "lang": "fr"})
+        await ws.send_json({"type": "ptt_start"})
+        await ws.send_json({"type": "ptt_end"})
+        await self.collect_turn(ws)
+        provider = FakeProvider.instances[-1]
+        self.assertIn("\u00c7a fait longtemps\u2026 tu m'as manqu\u00e9, tu sais ?", provider.system_prompt)
         await ws.close()
 
     async def test_odd_length_binary_is_ignored(self):

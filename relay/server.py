@@ -14,7 +14,7 @@ from pathlib import Path
 from aiohttp import web
 from websockets.asyncio.server import serve
 
-from relay.ghost_state import make_state_app
+from relay.ghost_state import GhostStateStore, make_state_app
 from relay.session import make_handler
 from relay.web import register_web_routes
 
@@ -54,9 +54,12 @@ async def main() -> None:
     # --- aiohttp HTTP state API + browser web twin ---
     # make_state_app mounts /state and the browser's unauthenticated
     # /web/state on this same 8766 app, sharing one GhostStateStore.
-    state_app = make_state_app(ghost_secret=ghost_secret)
+    # The web WebSocket gets the same store so each PTT turn uses the
+    # ghost's current derived mood in the Gemini system prompt.
+    shared_store = GhostStateStore()
+    state_app = make_state_app(ghost_secret=ghost_secret, store=shared_store)
     register_web_static(state_app)
-    register_web_routes(state_app)
+    register_web_routes(state_app, state_store=shared_store)
     runner = web.AppRunner(state_app)
     await runner.setup()
     site = web.TCPSite(runner, host, state_port)
