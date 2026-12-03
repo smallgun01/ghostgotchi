@@ -125,9 +125,11 @@ equivalent). Same host as the relay already running for Amusant.
   `/.kiro/steering/tech.md` (session + state-machine rules).
 - Hooks: at least one — on-save build check for firmware
   (see `/.kiro/hooks/on-save-build-check.md`).
-- MCP: at least one server actually used (e.g. GitHub MCP for repo
-  work) and named in the "How I used Kiro" write-up with a concrete
-  example.
+- Custom agents: the spec-task-execution subagent implements tasks
+  from the DAG; named in the "How I used Kiro" write-up with a
+  concrete example.
+- MCP: optional. The official rules list it as an example, not a
+  requirement; claim it only if actually used.
 
 ## 9. Testing strategy
 

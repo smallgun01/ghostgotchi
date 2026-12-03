@@ -40,9 +40,9 @@ The project lives in `.kiro/specs/ghostgotchi/` as `requirements.md`, `design.md
 
 The repository contains a hook **design**, `.kiro/hooks/on-save-build-check.md`, not a running hook. It specifies an on-save hook for `gadget/src/**/*.cpp`, `gadget/src/**/*.h`, and `gadget/include/**/*.h` that runs `pio run -d gadget -e sticks3` and reports pass/fail without auto-committing, so firmware breakage is caught on the riskiest part of the build. `TODO(VERIFY): create this hook in Kiro UI before submission`
 
-### MCP
+### Custom agents
 
-There is no verified MCP usage to report yet. We would rather leave a visible gap than invent one. The plan is to perform one real GitHub MCP action in Kiro and replace this paragraph with exactly what it did and which repository object it touched. `TODO(VERIFY): perform one real MCP action in Kiro (e.g. GitHub MCP) and describe it here`
+Most implementation ran through Kiro's spec task execution subagent rather than one long chat. The orchestrator read `tasks.md`, marked a task `in_progress`, and dispatched the subagent with the exact task ID and spec path; the subagent implemented, tested, and committed, then the task was marked complete. That loop built F2's relay, B1, W1-W3, and the pet work, with the task metadata acting as the handoff between sessions. Kiro's pre-task hook also blocked a premature dispatch until the status update succeeded, which kept the DAG honest. We did not need MCP for this project; the value came from specs, steering, and delegated task execution. The official rules list MCP as an example, not a requirement.
 
 ## Built with
 
@@ -70,7 +70,7 @@ Writing the invariants down before the UI saved us. “Mood is derived, never st
 
 ## What's next
 
-Finish the gadget voice transport end to end (PTT → relay → Gemini → spoken reply on the StickS3), verify a real Gemini Live session with a relay-side key, put the web twin behind a public HTTPS reverse proxy, tune persona and Longing constants with real conversations, create the on-save build hook, perform one real MCP action, and record the ≤3-minute demo video. The web twin remains the judge-testable path if the firmware integration runs out of time.
+Finish the gadget voice transport end to end (PTT → relay → Gemini → spoken reply on the StickS3), verify a real Gemini Live session with a relay-side key, put the web twin behind a public HTTPS reverse proxy, tune persona and Longing constants with real conversations, create the on-save build hook and record the ≤3-minute demo video. The web twin remains the judge-testable path if the firmware integration runs out of time.
 
 ## Pre-existing code disclosure
 
@@ -95,6 +95,6 @@ The relay's `fast_voice/contracts.py`, `fast_voice/gemini.py`, and `device_opus.
 - [ ] No real Gemini API key has been exercised, and no hardware-in-the-loop run has been recorded. Python tests use fakes.
 - [ ] No public HTTPS deployment exists yet; the README describes local ports 8765/8766 and the HTTPS requirement only.
 - [ ] Hook: create `ghostgotchi-on-save-build` in the Kiro UI. Until then, say “hook design,” not “hook running.”
-- [ ] MCP: perform one real MCP action and document it. Until then, do not claim MCP use.
+- [x] MCP is optional in the official rules (an example, not a requirement); the write-up uses the real custom-agent/subagent workflow instead.
 - [ ] Demo video (≤3 min, public YouTube, English narration or subtitles), final Devpost review, and submission by 2026-12-03.
 - [ ] Delete this entire section 12 before pasting into Devpost.

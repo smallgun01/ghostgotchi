@@ -115,8 +115,9 @@ built with Kiro, so it passes the rules' Kiro-usage bar.
 
 1. THE Ghostgotchi_System SHALL be developed in Kiro, with this
    spec (`/.kiro/specs/ghostgotchi/`), steering docs
-   (`/.kiro/steering/`), at least one hook, and at least one MCP
-   server actually used.
+   (`/.kiro/steering/`), and at least one hook. MCP servers are
+   optional; the official rules list them as an example, not a
+   requirement.
 2. THE Ghostgotchi_System SHALL keep `/.kiro/` at the repo root and
    NOT in `.gitignore`.
 3. THE Ghostgotchi_System SHALL be a new project started after
