@@ -1,9 +1,12 @@
 # Hook — on-save build check (create in the Kiro UI)
 
-Kiro's hook format is version-specific, so this file describes the
-hook to create rather than shipping a JSON file that may not load.
-Create it in Kiro under **Agent Hooks** (or the equivalent in the
-Kiro version the user installs for F1):
+Implemented as a v2 hook:
+`.kiro/hooks/ghostgotchi-on-save-build.json` plus
+`.kiro/hooks/build.ps1`. Verified 2026-12-03: a Kiro `str_replace`
+edit to `gadget/src/face.cpp` triggered a PlatformIO build that
+finished `[SUCCESS]` in 45.6 s. In this Kiro version the
+PostFileSave trigger fires on Kiro/agent file writes; manual editor
+saves are not observed. The original design notes follow:
 
 - **Name:** `ghostgotchi-on-save-build`
 - **Trigger:** on file save, matching any of:

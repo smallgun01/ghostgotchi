@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "ghostgotchi-on-save-build",
+      "trigger": "PostFileSave",
+      "matcher": "gadget[\\\\/](src|include)[\\\\/].*\\.(cpp|h)$",
+      "action": {
+        "type": "command",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${WORKSPACE_ROOT}/.kiro/hooks/build.ps1\""
+      }
+    }
+  ]
+}

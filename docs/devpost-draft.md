@@ -38,7 +38,7 @@ The project lives in `.kiro/specs/ghostgotchi/` as `requirements.md`, `design.md
 
 ### Hooks
 
-The repository contains a hook **design**, `.kiro/hooks/on-save-build-check.md`, not a running hook. It specifies an on-save hook for `gadget/src/**/*.cpp`, `gadget/src/**/*.h`, and `gadget/include/**/*.h` that runs `pio run -d gadget -e sticks3` and reports pass/fail without auto-committing, so firmware breakage is caught on the riskiest part of the build. `TODO(VERIFY): create this hook in Kiro UI before submission`
+`ghostgotchi-on-save-build` is a real v2 hook in `.kiro/hooks/ghostgotchi-on-save-build.json`. When Kiro saves a firmware source (`gadget/src/**/*.cpp`, `gadget/src/**/*.h`, `gadget/include/**/*.h`), it runs `.kiro/hooks/build.ps1`, which calls PlatformIO (`pio run -e sticks3 -d gadget`) and reports the tail of the build plus `BUILD PASS` or `BUILD FAIL` in the chat. It never commits. Verified on 2026-12-03: a Kiro `str_replace` edit to `gadget/src/face.cpp` triggered a build that finished `[SUCCESS]` in 45.6 seconds. In this Kiro version the file-save trigger fires on Kiro/agent file writes; manual editor saves are not observed.
 
 ### Custom agents
 
@@ -94,7 +94,7 @@ The relay's `fast_voice/contracts.py`, `fast_voice/gemini.py`, and `device_opus.
 - [ ] Gadget voice transport end to end. F2 is relay-side only; `gadget/src` does not yet contain the Kai `audio`/`voice_codec` integration or a working speak → relay → Gemini → spoken-reply path. Do not claim it does.
 - [ ] No real Gemini API key has been exercised, and no hardware-in-the-loop run has been recorded. Python tests use fakes.
 - [ ] No public HTTPS deployment exists yet; the README describes local ports 8765/8766 and the HTTPS requirement only.
-- [ ] Hook: create `ghostgotchi-on-save-build` in the Kiro UI. Until then, say “hook design,” not “hook running.”
+- [x] Hook: created `.kiro/hooks/ghostgotchi-on-save-build.json` + `build.ps1`; verified 2026-12-03 with a Kiro `str_replace` edit to `gadget/src/face.cpp` (build SUCCESS, 45.6 s). File-save trigger fires on Kiro/agent writes in this Kiro version; manual editor saves are not observed.
 - [x] MCP is optional in the official rules (an example, not a requirement); the write-up uses the real custom-agent/subagent workflow instead.
 - [ ] Demo video (≤3 min, public YouTube, English narration or subtitles), final Devpost review, and submission by 2026-12-03.
 - [ ] Delete this entire section 12 before pasting into Devpost.
