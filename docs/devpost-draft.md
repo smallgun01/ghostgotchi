@@ -10,7 +10,7 @@ It is also a language-practice pet, not a tutor. There is no lesson and no score
 
 ## What it does
 
-Press and hold talk, speak, and the ghost answers by voice. It understands French and Spanish (and can understand Chinese input), but it only ever replies in the session language. When a sentence comes out wrong, it recasts the correct version inside the conversation — “Ah, tu veux dire…” — instead of stopping to teach grammar.
+On the web twin, press and hold talk, speak, and the ghost answers by voice; the gadget shows the same pet face and Longing today, with its voice link in progress. It understands French and Spanish (and can understand Chinese input), but it only ever replies in the session language. When a sentence comes out wrong, it recasts the correct version inside the conversation — “Ah, tu veux dire…” — instead of stopping to teach grammar.
 
 The gadget has three deliberately crude-cute pixel faces, Content, Okay, and Crying, plus a Longing bar. The web twin mirrors the same pet in a haunted egg-shaped shell, with browser push-to-talk over the microphone.
 
@@ -20,7 +20,7 @@ Both bodies talk to one Python relay. It owns the Gemini Live session and API ke
 
 This is a Frankenstein project in the literal sense: a 1997 virtual pet, a modern ESP32-S3 board, a relay adapted from a voice project, and a browser twin stitched into one creature.
 
-The gadget side is PlatformIO/Arduino on an M5StickS3 (ESP32-S3, 8 MB flash, 8 MB PSRAM), with M5Unified/M5GFX for the screen, WebSockets and ArduinoJson for the link, and a pinned fixed-point `codec-opus` build for the Kai audio path. The pet logic is plain C++ with no Arduino dependency, so it can be host-tested. Faces are drawn in code; there are no image assets.
+The gadget side is PlatformIO/Arduino on an M5StickS3 (ESP32-S3, 8 MB flash, 8 MB PSRAM), with M5Unified/M5GFX for the screen. The pet logic is plain C++ with no Arduino dependency, so it can be host-tested, and faces are drawn in code with no image assets. The Kai audio transport dependencies (WebSockets, ArduinoJson, a pinned fixed-point `codec-opus`) are in `platformio.ini`; wiring them into the firmware is the remaining gadget task.
 
 The relay is Python 3.13. One process serves the gadget WebSocket on 8765, the state API and web twin on 8766, the Gemini Live provider, and the ghost state store. The browser client is vanilla JavaScript: an AudioWorklet captures 16 kHz PCM and plays back 24 kHz PCM, with no framework, CDN, wasm Opus, or build step. Per-IP/global concurrency limits and a per-IP session rate limit protect the relay; failures surface as “ghost is asleep,” not a stack trace.
 
